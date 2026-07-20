@@ -28,6 +28,7 @@ type Formatter struct {
 	noColor      bool
 	cpuFilter    map[string]bool
 	filterAll    bool
+	defaultOnly  bool
 	accumStats   map[string]*sysinfo.CPUStats
 	sampleCounts map[string]int
 }
@@ -45,9 +46,12 @@ func NewFormatter(noColor bool, cpuParam string) (*Formatter, error) {
 
 	filterMap := make(map[string]bool)
 	filterAll := false
+	defaultOnly := false
 
 	param := strings.TrimSpace(strings.ToUpper(cpuParam))
-	if param == "" || param == "ALL" {
+	if param == "" {
+		defaultOnly = true
+	} else if param == "ALL" {
 		filterAll = true
 	} else {
 		// Support comma-separated IDs or ranges (e.g., "0,1" or "0-3")
@@ -75,6 +79,7 @@ func NewFormatter(noColor bool, cpuParam string) (*Formatter, error) {
 		noColor:      noColor,
 		cpuFilter:    filterMap,
 		filterAll:    filterAll,
+		defaultOnly:  defaultOnly,
 		accumStats:   make(map[string]*sysinfo.CPUStats),
 		sampleCounts: make(map[string]int),
 	}, nil
@@ -245,6 +250,9 @@ func (f *Formatter) PrintSummary() {
 }
 
 func (f *Formatter) shouldDisplay(cpu string) bool {
+	if f.defaultOnly {
+		return cpu == "all"
+	}
 	if f.filterAll {
 		return true
 	}

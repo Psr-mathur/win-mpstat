@@ -23,7 +23,7 @@ func main() {
 		verFlag     bool
 	)
 
-	flag.StringVar(&cpuFlag, "P", "ALL", "Specify CPU core(s) to monitor ('ALL', '0', '0,1', '0-3')")
+	flag.StringVar(&cpuFlag, "P", "", "Specify CPU core(s) to monitor ('ALL', '0', '0,1', '0-3')")
 	flag.BoolVar(&noColorFlag, "n", false, "Disable ANSI color output")
 	flag.BoolVar(&noColorFlag, "no-color", false, "Disable ANSI color output")
 	flag.BoolVar(&helpFlag, "h", false, "Show usage help")
